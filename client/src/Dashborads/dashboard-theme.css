@@ -1,0 +1,411 @@
+/* A single dashboard-only visual system. The public website and business logic
+   keep their existing styles and behavior. ThemeProvider still owns the theme. */
+.roi-dashboard {
+  --roi-bg: #f1f5f7;
+  --roi-surface: #ffffff;
+  --roi-raised: #f7f9fb;
+  --roi-line: #dce5e9;
+  --roi-text: #152b36;
+  --roi-muted: #526875;
+  --roi-accent: #087e73;
+  --roi-accent-soft: #e4f4f1;
+  --roi-positive: #08784f;
+  --roi-negative: #c4404b;
+  --roi-shadow: 0 2px 5px #193e4a08, 0 8px 28px #183b4910;
+  --roi-font: "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+  background: var(--roi-bg);
+  color: var(--roi-text);
+  font-family: var(--roi-font);
+  font-size: 14px;
+}
+.roi-dashboard.roi-dark {
+  --roi-bg: #0b1720;
+  --roi-surface: #13242e;
+  --roi-raised: #1a2e39;
+  --roi-line: #2a414c;
+  --roi-text: #edf5f7;
+  --roi-muted: #a0b6c2;
+  --roi-accent: #64dbc8;
+  --roi-accent-soft: #153b3c;
+  --roi-positive: #69d8a7;
+  --roi-negative: #ff8b95;
+  --roi-shadow: 0 3px 8px #0002, 0 12px 28px #0002;
+}
+.roi-dashboard, .roi-dashboard * { font-family: var(--roi-font); }
+.roi-dashboard :is(code, .font-mono) { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+.roi-dashboard :is(button, a, input, select, textarea):focus-visible {
+  outline: 2px solid var(--roi-accent);
+  outline-offset: 3px;
+}
+.roi-dashboard :is(button, a) { -webkit-tap-highlight-color: transparent; }
+.roi-dashboard .roi-main { padding: clamp(14px, 2.5vw, 34px); }
+.roi-dashboard .roi-content { max-width: 1600px; margin-inline: auto; min-width: 0; }
+
+/* Persistent application navigation */
+.roi-dashboard .roi-sidebar {
+  background: #102731;
+  color: #e8f3f5;
+  border-color: #24434d;
+  box-shadow: 6px 0 26px #112d3912;
+}
+.roi-dashboard.roi-dark .roi-sidebar { background: #101f29; border-color: #29404b; }
+.roi-dashboard .roi-brand {
+  height: 64px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border-bottom: 1px solid #ffffff14;
+  padding: 0 12px;
+  white-space: nowrap;
+}
+.roi-dashboard .roi-brand-mark {
+  width: 35px;
+  height: 35px;
+  border-radius: 10px;
+  background: #65e0c7;
+  color: #183a3d;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 3px;
+  padding: 9px;
+  flex: none;
+  box-shadow: inset 0 1px 2px #ffffff70, 0 3px 10px #0002;
+}
+.roi-dashboard .roi-brand-mark span { display: block; width: 4px; background: currentColor; border-radius: 3px; }
+.roi-dashboard .roi-brand-mark span:nth-child(1) { height: 7px; }
+.roi-dashboard .roi-brand-mark span:nth-child(2) { height: 12px; }
+.roi-dashboard .roi-brand-mark span:nth-child(3) { height: 17px; }
+.roi-dashboard .roi-brand-name {
+  font-size: 13px;
+  font-weight: 750;
+  letter-spacing: .045em;
+  line-height: 1.2;
+}
+.roi-dashboard .roi-nav { gap: 4px; padding: 16px 12px 24px; }
+.roi-dashboard .roi-nav-link {
+  position: relative;
+  padding: 11px 12px;
+  min-height: 43px;
+  border-radius: 9px;
+  color: #bdcfd5;
+  font-size: 13px;
+  font-weight: 550;
+  text-align: left;
+  line-height: 1.3;
+  transition: color .15s ease, background .15s ease;
+}
+.roi-dashboard .roi-nav-icon { color: #91b1ba; }
+.roi-dashboard .roi-nav-link:hover { background: #ffffff0b; color: #fff; }
+.roi-dashboard .roi-nav-active {
+  background: #24494d;
+  color: #f0fffc;
+  box-shadow: inset 3px 0 #68e1ca;
+  font-weight: 650;
+}
+.roi-dashboard .roi-nav-active .roi-nav-icon { color: #79ead5; }
+.roi-dashboard .roi-logout { color: #ffabb0; margin-top: 13px; border-top: 1px solid #ffffff12; }
+.roi-dashboard .roi-logout:hover { background: #ff6f7714; color: #ffd7d9; }
+.roi-dashboard .roi-sidebar .scroll-set::-webkit-scrollbar { width: 4px; }
+
+.roi-dashboard .roi-header {
+  background: var(--roi-surface);
+  color: var(--roi-text);
+  border-bottom: 1px solid var(--roi-line);
+  box-shadow: 0 2px 12px #163d4910;
+  padding-inline: clamp(12px, 2vw, 28px);
+}
+.roi-dashboard .roi-header-title { font-size: 15px; font-weight: 700; letter-spacing: -.025em; }
+.roi-dashboard .roi-header-actions { gap: clamp(5px, 1.4vw, 20px); }
+.roi-dashboard .roi-header-control {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 38px;
+  min-height: 38px;
+  padding: 8px;
+  border-radius: 9px;
+  color: var(--roi-muted);
+  font-size: 13px;
+  font-weight: 600;
+  transition: background .15s, color .15s;
+}
+.roi-dashboard .roi-header-control:hover { background: var(--roi-accent-soft); color: var(--roi-accent); }
+.roi-dashboard .roi-menu-control,
+.roi-dashboard .roi-profile-control { border: 1px solid var(--roi-line); background: var(--roi-raised); }
+.roi-dashboard .roi-referral-code {
+  border: 1px solid var(--roi-line);
+  background: var(--roi-raised);
+  color: var(--roi-accent);
+  font-size: 12px;
+  font-weight: 650;
+  border-radius: 7px;
+  padding: 5px 9px;
+  max-width: 130px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Dashboard overview typography and reusable panels */
+.roi-dashboard .roi-overview { display: grid; gap: 22px; min-width: 0; }
+.roi-dashboard .roi-page-heading,
+.roi-dashboard .roi-panel-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-width: 0; }
+.roi-dashboard .roi-page-title {
+  color: var(--roi-text);
+  font-size: clamp(23px, 2.15vw, 30px);
+  line-height: 1.2;
+  font-weight: 730;
+  letter-spacing: -.035em;
+}
+.roi-dashboard .roi-panel,
+.roi-dashboard .roi-kpi,
+.roi-dashboard .roi-wallet-card {
+  color: var(--roi-text);
+  background: var(--roi-surface);
+  border: 1px solid var(--roi-line);
+  border-radius: 16px;
+  box-shadow: var(--roi-shadow);
+  min-width: 0;
+}
+.roi-dashboard .roi-panel { padding: clamp(15px, 1.8vw, 23px); }
+.roi-dashboard .roi-panel-title { color: var(--roi-text); font-size: 16px; font-weight: 700; line-height: 1.4; letter-spacing: -.025em; margin-bottom: 15px; }
+.roi-dashboard .roi-panel-heading .roi-panel-title { margin-bottom: 0; }
+.roi-dashboard .roi-market-heading { margin-bottom: 10px; }
+.roi-dashboard .roi-panel-title svg { color: var(--roi-accent); flex-shrink: 0; }
+.roi-dashboard .roi-muted,
+.roi-dashboard .roi-empty { color: var(--roi-muted); }
+.roi-dashboard .roi-empty { border: 1px dashed var(--roi-line); background: var(--roi-raised); font-size: 13px; border-radius: 10px; padding: 20px 12px; text-align: center; }
+.roi-dashboard .roi-accent { color: var(--roi-accent); }
+.roi-dashboard .roi-positive { color: var(--roi-positive); }
+.roi-dashboard .roi-negative { color: var(--roi-negative); }
+.roi-dashboard .roi-money { font-variant-numeric: tabular-nums; }
+.roi-dashboard .roi-button {
+  border-radius: 9px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  line-height: 1.25;
+  min-height: 38px;
+  padding: 9px 14px;
+  background: var(--roi-surface);
+  border: 1px solid var(--roi-line);
+  color: var(--roi-text);
+  font-size: 13px;
+  font-weight: 650;
+  box-shadow: 0 2px 3px #17394708;
+  transition: border-color .15s, background .15s, color .15s;
+}
+.roi-dashboard .roi-button:hover:not(:disabled) { border-color: var(--roi-accent); background: var(--roi-accent-soft); color: var(--roi-accent); }
+.roi-dashboard .roi-button:disabled { opacity: .55; cursor: wait; }
+
+/* Client wallet overview: neutral data cards and one distinct primary balance */
+.roi-dashboard .roi-wallet-layout { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 18px; align-items: stretch; }
+.roi-dashboard .roi-wallet-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; align-content: start; }
+.roi-dashboard .roi-wallet-card { --wallet-accent: var(--roi-accent); padding: 16px 18px; overflow: hidden; }
+.roi-dashboard .roi-wallet-head { gap: 8px; margin-bottom: 8px; }
+.roi-dashboard .roi-wallet-title { color: var(--roi-muted); font-size: 13px; font-weight: 650; line-height: 1.3; }
+.roi-dashboard .roi-wallet-icon, .roi-dashboard .roi-kpi-icon, .roi-dashboard .roi-stat-icon, .roi-dashboard .roi-action-icon {
+  border-radius: 10px;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: var(--wallet-accent, var(--roi-accent));
+  background: var(--roi-accent-soft);
+}
+.roi-dashboard .roi-wallet-icon a { width: 100%; height: 100%; display: grid; place-items: center; border-radius: inherit; }
+.roi-dashboard .roi-wallet-icon a:hover { background: #00000009; }
+.roi-dashboard .roi-wallet-icon svg, .roi-dashboard .roi-kpi-icon svg, .roi-dashboard .roi-stat-icon svg { width: 20px; height: 20px; }
+.roi-dashboard .roi-wallet-amount, .roi-dashboard .roi-kpi-value {
+  font-size: clamp(23px, 2.1vw, 30px);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -.04em;
+  overflow-wrap: anywhere;
+}
+.roi-dashboard .roi-wallet-subtitle { color: var(--roi-muted); font-size: 11.5px; line-height: 1.5; margin-top: 5px; }
+.roi-dashboard .roi-wallet-card[data-tone="yellow-500"] { --wallet-accent: #a66b16; }
+.roi-dashboard .roi-wallet-card[data-tone="sky-600"] { --wallet-accent: #3a69ab; }
+.roi-dashboard.roi-dark .roi-wallet-card[data-tone="yellow-500"] { --wallet-accent: #f6c47b; }
+.roi-dashboard.roi-dark .roi-wallet-card[data-tone="sky-600"] { --wallet-accent: #a3c3fc; }
+.roi-dashboard .roi-wallet-featured {
+  grid-column: 1 / -1;
+  background:
+    radial-gradient(ellipse at 95% 0%, #206963 0%, transparent 55%),
+    linear-gradient(125deg, #132a39 10%, #174548 100%);
+  color: #f3fff9;
+  border: 1px solid #365d61;
+  box-shadow: 0 12px 26px #132b3927;
+  padding: 22px 24px;
+  min-height: 155px;
+}
+.roi-dashboard .roi-wallet-featured::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(122deg, transparent 0 20px, #a0f4de0b 21px 22px, transparent 23px 40px);
+  mask-image: linear-gradient(90deg, transparent 48%, #000);
+}
+.roi-dashboard .roi-wallet-featured > * { position: relative; z-index: 1; }
+.roi-dashboard .roi-wallet-featured .roi-wallet-title { color: #cfe6e8; font-size: 14px; }
+.roi-dashboard .roi-wallet-featured .roi-wallet-amount { font-size: clamp(32px, 4vw, 47px); letter-spacing: -.045em; }
+.roi-dashboard .roi-wallet-featured .roi-wallet-subtitle { color: #c4e3dd; font-size: 12px; padding-right: 30px; }
+.roi-dashboard .roi-wallet-featured .roi-wallet-icon { background: #ffffff15; color: #b0f9e6; border: 1px solid #ffffff25; width: 43px; height: 43px; }
+.roi-dashboard .roi-wallet-refresh {
+  position: absolute;
+  right: 20px;
+  bottom: 18px;
+  z-index: 2;
+  color: #e3f7f1;
+  border: 1px solid #ffffff24;
+  background: #ffffff0d;
+  border-radius: 9px;
+  padding: 7px;
+}
+.roi-dashboard .roi-wallet-refresh:hover { background: #ffffff25; }
+.roi-dashboard .roi-wallet-refresh:disabled { opacity: .55; }
+.roi-dashboard .roi-notifications { min-height: 0; }
+.roi-dashboard .roi-notification-list { min-height: 0; display: flex; flex-direction: column; gap: 10px; padding-right: 5px; max-height: 400px; }
+.roi-dashboard .roi-note {
+  --note-color: #315b97;
+  border: 1px solid var(--roi-line);
+  border-left: 3px solid var(--note-color);
+  color: var(--roi-text);
+  border-radius: 9px;
+  background: var(--roi-raised);
+  padding: 11px 10px;
+  overflow-wrap: anywhere;
+}
+.roi-dashboard .roi-note > svg { color: var(--note-color); }
+.roi-dashboard .roi-note-important { --note-color: #a76c15; }
+.roi-dashboard .roi-note-critical { --note-color: #bd4650; }
+.roi-dashboard.roi-dark .roi-note-normal { --note-color: #9bbafa; }
+.roi-dashboard.roi-dark .roi-note-important { --note-color: #f5c77c; }
+.roi-dashboard.roi-dark .roi-note-critical { --note-color: #ff9199; }
+.roi-dashboard .roi-note:hover { background: var(--roi-surface); }
+.roi-dashboard .roi-note-message { color: var(--roi-muted); font-size: 12px; margin-top: 4px; line-height: 1.5; }
+.roi-dashboard .roi-copy-field { margin-top: 12px; border: 1px solid var(--roi-line); border-radius: 9px; padding: 12px; color: var(--roi-muted); background: var(--roi-raised); overflow-wrap: anywhere; font-size: 13px; }
+.roi-dashboard .roi-referral-panel .roi-panel-heading svg { color: var(--roi-accent); }
+.roi-dashboard .roi-client-bottom { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 18px; }
+.roi-dashboard .roi-stat-list { display: flex; flex-direction: column; gap: 9px; }
+.roi-dashboard .roi-stat-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  border: 1px solid var(--roi-line); border-radius: 10px; padding: 12px;
+  background: var(--roi-raised); font-size: 13px; font-weight: 550; min-width: 0;
+}
+.roi-dashboard .roi-stat-row .roi-stat-value { font-weight: 700; font-size: 17px; font-variant-numeric: tabular-nums; text-align: right; overflow-wrap: anywhere; }
+.roi-dashboard .roi-market-list { height: 245px; padding-right: 6px; }
+.roi-dashboard .roi-market-row { padding: 10px 0; border-bottom: 1px solid var(--roi-line); gap: 12px; }
+.roi-dashboard .roi-market-row:last-child { border-bottom: 0; }
+.roi-dashboard .roi-coin-icon { width: 32px; height: 32px; border-radius: 50%; object-fit: contain; flex-shrink: 0; }
+.roi-dashboard .roi-scroll-button { position: absolute; bottom: 10px; right: 10px; padding: 6px; border-radius: 50%; background: var(--roi-surface); border: 1px solid var(--roi-line); color: var(--roi-accent); box-shadow: var(--roi-shadow); }
+.roi-dashboard .roi-modal { overflow-wrap: anywhere; max-height: 88vh; overflow: auto; }
+
+/* Admin + Manager overview: equal metric cards, precise chart and activity panels */
+.roi-dashboard .roi-admin-metrics { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 15px; }
+.roi-dashboard .roi-kpi { min-height: 115px; padding: 17px 18px; }
+.roi-dashboard .roi-kpi-label { color: var(--roi-muted); font-size: 13px; font-weight: 650; }
+.roi-dashboard .roi-kpi-value { margin-top: 13px; }
+.roi-dashboard .roi-kpi-icon { width: 39px; height: 39px; }
+.roi-dashboard .roi-kpi[data-tone="from-blue-500"] .roi-kpi-icon,
+.roi-dashboard .roi-kpi[data-tone="from-purple-500"] .roi-kpi-icon { color: #466ca6; background: #ebf1fd; }
+.roi-dashboard .roi-kpi[data-tone="from-yellow-400"] .roi-kpi-icon { color: #996510; background: #fcf2de; }
+.roi-dashboard.roi-dark .roi-kpi[data-tone="from-blue-500"] .roi-kpi-icon,
+.roi-dashboard.roi-dark .roi-kpi[data-tone="from-purple-500"] .roi-kpi-icon { color: #adcafa; background: #203955; }
+.roi-dashboard.roi-dark .roi-kpi[data-tone="from-yellow-400"] .roi-kpi-icon { color: #f7c77e; background: #463922; }
+.roi-dashboard .roi-admin-chart-grid { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 18px; }
+.roi-dashboard .roi-chart-panel { min-width: 0; }
+.roi-dashboard .recharts-default-legend { color: var(--roi-muted); }
+.roi-dashboard .recharts-legend-item-text { color: var(--roi-text) !important; }
+.roi-dashboard .roi-admin-coin-list { max-height: 310px; overflow-y: auto; padding-right: 5px; }
+.roi-dashboard .roi-admin-coin-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--roi-line); font-size: 13px; }
+.roi-dashboard .roi-admin-coin-row:last-child { border-bottom: 0; }
+.roi-dashboard .roi-admin-coin-value { font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; flex-shrink: 0; }
+.roi-dashboard .roi-market-delta { display: flex; justify-content: flex-end; align-items: center; gap: 2px; font-size: 11px; font-weight: 650; }
+.roi-dashboard .roi-admin-actions { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; }
+.roi-dashboard .roi-action-card { background: var(--roi-raised); border: 1px solid var(--roi-line); border-radius: 10px; padding: 13px; min-width: 0; transition: background .15s, border-color .15s, transform .15s; }
+.roi-dashboard .roi-action-card:hover { border-color: var(--roi-accent); background: var(--roi-accent-soft); transform: translateY(-2px); }
+.roi-dashboard .roi-action-icon { width: 30px; height: 30px; border-radius: 8px; }
+.roi-dashboard .roi-action-icon svg { width: 18px; height: 18px; }
+.roi-dashboard .roi-admin-details { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; align-items: start; }
+.roi-dashboard .roi-detail-nested { border-top: 1px solid var(--roi-line); margin-top: 18px; padding-top: 18px; }
+.roi-dashboard .roi-detail-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 0; border-bottom: 1px solid var(--roi-line); overflow-wrap: anywhere; }
+.roi-dashboard .roi-detail-row:last-child { border-bottom: 0; }
+.roi-dashboard .roi-detail-row svg { color: var(--roi-accent); flex-shrink: 0; width: 19px; }
+.roi-dashboard .roi-detail-value { font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; flex-shrink: 0; }
+.roi-dashboard .roi-activity-row { border-bottom: 1px solid var(--roi-line); padding-bottom: 10px; overflow-wrap: anywhere; }
+.roi-dashboard .roi-activity-row:last-child { border-bottom: 0; }
+.roi-dashboard .roi-sample { display: inline-block; vertical-align: middle; font-size: 10px; color: var(--roi-muted); border: 1px solid var(--roi-line); border-radius: 4px; padding: 2px 4px; font-weight: 550; }
+.roi-dashboard .roi-detail-value .roi-sample { display: block; max-width: max-content; margin: 3px 0 0 auto; }
+
+/* Shared treatments for existing dashboard sub-pages; keep semantic colors
+   (approved/rejected, warnings, destructive actions) and layouts intact. */
+.roi-dashboard .roi-main :where(table) { font-size: 13px; font-variant-numeric: tabular-nums; }
+.roi-dashboard .roi-main :where(th) { font-weight: 650; letter-spacing: .01em; }
+.roi-dashboard .roi-main :where(td, th) { vertical-align: middle; }
+.roi-dashboard .roi-main :where(input:not([type="checkbox"]):not([type="radio"]), select, textarea) { font-size: 14px; }
+.roi-dashboard .roi-main :where(h1, h2, h3) { letter-spacing: -.02em; }
+.roi-dashboard .roi-subpage-banner {
+  background: linear-gradient(125deg, #183540, #1f615a);
+  color: #f1fcf8;
+  border-color: #39736e;
+  box-shadow: var(--roi-shadow);
+}
+.roi-dashboard .roi-wallet-detail {
+  background: linear-gradient(135deg, #142f40, #17534e);
+  color: #f5fffc;
+  border: 1px solid #3b6a6c;
+  box-shadow: var(--roi-shadow);
+}
+.roi-dashboard .roi-wallet-detail[data-tone="secondary"] { background: linear-gradient(135deg, #203447, #2b4259); border-color: #496078; }
+.roi-dashboard .roi-wallet-detail[data-tone="investment"] { background: linear-gradient(135deg, #25374b, #354e64); border-color: #4a6580; }
+
+@media (max-width: 1180px) {
+  .roi-dashboard .roi-admin-actions { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .roi-dashboard .roi-admin-details { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 1000px) {
+  .roi-dashboard .roi-wallet-layout,
+  .roi-dashboard .roi-admin-chart-grid { grid-template-columns: minmax(0,1fr); }
+  .roi-dashboard .roi-notifications { max-height: 290px; }
+  .roi-dashboard .roi-client-bottom { grid-template-columns: minmax(0,1fr); }
+  .roi-dashboard .roi-admin-metrics { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 767px) {
+  .roi-dashboard .roi-main { padding: 16px 13px 28px; }
+  .roi-dashboard .roi-overview { gap: 16px; }
+  .roi-dashboard .roi-sidebar { box-shadow: 10px 0 36px #0005; }
+  .roi-dashboard .roi-header-actions { gap: 4px; }
+  .roi-dashboard .roi-header-control { min-height: 38px; padding: 7px; }
+  .roi-dashboard .roi-admin-details { grid-template-columns: minmax(0,1fr); }
+}
+@media (max-width: 460px) {
+  .roi-dashboard .roi-wallet-grid { gap: 9px; }
+  .roi-dashboard .roi-wallet-card { padding: 12px; }
+  .roi-dashboard .roi-wallet-title { font-size: 12px; }
+  .roi-dashboard .roi-wallet-icon { width: 30px; height: 30px; border-radius: 8px; }
+  .roi-dashboard .roi-wallet-icon svg { width: 17px; height: 17px; }
+  .roi-dashboard .roi-wallet-amount { font-size: 21px; }
+  .roi-dashboard .roi-wallet-featured { padding: 18px; }
+  .roi-dashboard .roi-wallet-featured .roi-wallet-amount { font-size: 34px; }
+  .roi-dashboard .roi-admin-metrics { gap: 9px; }
+  .roi-dashboard .roi-kpi { padding: 12px; }
+  .roi-dashboard .roi-kpi-label { font-size: 12px; }
+  .roi-dashboard .roi-kpi-icon { width: 30px; height: 30px; }
+  .roi-dashboard .roi-kpi-icon svg { width: 17px; height: 17px; }
+  .roi-dashboard .roi-kpi-value { font-size: 22px; }
+  .roi-dashboard .roi-admin-actions { grid-template-columns: minmax(0,1fr); }
+  .roi-dashboard .roi-stat-row { padding: 9px; gap: 8px; }
+  .roi-dashboard .roi-stat-row .roi-stat-value { font-size: 15px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .roi-dashboard :is(.roi-nav-link, .roi-header-control, .roi-action-card, .roi-button) { transition: none; }
+}

@@ -298,7 +298,8 @@ const MainWalletCard = () => {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, type: "spring" }}
-      className="rounded-2xl p-6 text-white shadow-2xl bg-gradient-to-br from-violet-600 to-purple-800 h-full flex flex-col justify-between relative overflow-hidden"
+      data-tone="primary"
+      className="roi-wallet-detail rounded-2xl p-6 text-white shadow-2xl bg-gradient-to-br from-violet-600 to-purple-800 h-full flex flex-col justify-between relative overflow-hidden"
     >
       {/* Background Icon */}
       <div className="absolute right-4 top-4 text-white/30">

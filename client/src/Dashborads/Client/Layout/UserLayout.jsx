@@ -1,10 +1,11 @@
+import "../../dashboard-theme.css";
 import { useState, useEffect, useRef } from "react";
 import { Outlet, useNavigate } from "react-router-dom";
 import Sidebar from "../UserSidebar/Sidebar";
 import { useTheme } from "../../../context/ThemeProvider";
 import { useAuth } from "../../../context/auth/AuthUser";
 import { motion, AnimatePresence } from "framer-motion";
-import { Home } from "lucide-react";
+import { Home, Menu } from "lucide-react";
 import { HiOutlineBellAlert } from "react-icons/hi2";
 import axios from "axios";
 
@@ -89,13 +90,13 @@ const UserLayout = () => {
 
   return (
     <div
-      className={`min-h-screen flex flex-col transition-colors duration-300 ${
+      className={`roi-dashboard roi-client ${darkMode ? "roi-dark" : "roi-light"} min-h-screen flex flex-col transition-colors duration-300 ${
         darkMode ? "bg-[#0f172a] text-white" : "bg-gray-100 text-black"
       }`}
     >
       {/* Header */}
       <header
-        className={`h-16 fixed top-0 right-0 z-40 flex items-center justify-between px-6 shadow-md transition-all duration-300 ${
+        className={`roi-header h-16 fixed top-0 right-0 z-40 flex items-center justify-between px-6 transition-all duration-300 ${
           darkMode ? "bg-[#0b1220] text-white" : "bg-white text-black"
         } ${
           isMobile
@@ -108,18 +109,19 @@ const UserLayout = () => {
         <div className="flex items-center gap-4">
           <button
             onClick={toggleSidebar}
-            className="text-lg hover:text-green-500 transition md:block"
+            className="roi-header-control roi-menu-control"
             aria-label="Toggle Sidebar"
           >
-            ☰
+            <Menu size={21} />
           </button>
+          <h1 className="roi-header-title hidden sm:block">Client Portal</h1>
         </div>
 
         {/* Profile & Referral */}
-        <div className="flex items-center gap-3">
+        <div className="roi-header-actions flex items-center">
           <button
             onClick={() => navigate("/")}
-            className="flex items-center gap-2 text-base font-medium hover:text-green-400 transition"
+            className="roi-header-control flex items-center gap-2"
           >
             <Home size={20} />
             <span className="hidden sm:inline">Home</span>
@@ -129,7 +131,8 @@ const UserLayout = () => {
           <div className="relative" ref={dropdownRef}>
             <button
               onClick={() => setDropdownOpen((prev) => !prev)}
-              className="relative flex items-center gap-2 text-base font-medium hover:text-green-400 transition"
+              aria-label="Notifications"
+              className="roi-header-control relative flex items-center gap-2"
             >
               <HiOutlineBellAlert size={22} />
               {unreadCount > 0 && (
@@ -201,7 +204,7 @@ const UserLayout = () => {
             </AnimatePresence>
           </div>
 
-          <span className="font-medium text-sm text-blue-400">
+          <span className="roi-referral-code">
             {user?.referralCode}
           </span>
         </div>
@@ -217,7 +220,7 @@ const UserLayout = () => {
         />
 
         <main
-          className={`flex-1 p-4 sm:p-6 transition-all duration-300 ${
+          className={`roi-main flex-1 min-w-0 transition-all duration-300 ${
             isMobile ? "ml-0" : isCollapsed ? "ml-[80px]" : "ml-[240px]"
           }`}
         >
@@ -225,7 +228,7 @@ const UserLayout = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4 }}
-            className="w-full max-w-[1400px] mx-auto rounded-xl"
+            className="roi-content w-full"
           >
             <Outlet />
           </motion.div>

@@ -368,7 +368,7 @@ const handleAction = async (id, action) => {
   return (
     <div className="p-4 sm:p-6">
       {/* Header */}
-      <div className="relative  overflow-hidden rounded-2xl p-5 sm:p-6 mb-6 shadow-xl border border-white/20 dark:border-white/10 bg-gradient-to-br from-emerald-500 via-green-500 to-lime-500 dark:from-emerald-600 dark:via-green-600 dark:to-lime-600">
+      <div className="roi-subpage-banner relative  overflow-hidden rounded-2xl p-5 sm:p-6 mb-6 shadow-xl border border-white/20 dark:border-white/10 bg-gradient-to-br from-emerald-500 via-green-500 to-lime-500 dark:from-emerald-600 dark:via-green-600 dark:to-lime-600">
         <div className="absolute inset-0 opacity-25 blur-2xl bg-[radial-gradient(circle_at_20%_20%,white,transparent_40%),radial-gradient(circle_at_80%_30%,white,transparent_35%)]" />
         <div className="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
           <div>

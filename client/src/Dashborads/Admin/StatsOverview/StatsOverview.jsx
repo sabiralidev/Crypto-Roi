@@ -302,18 +302,21 @@ const StatsOverview = () => {
     {
       title: "AI Market Growth",
       value: dashboard?.aiInsights?.marketGrowth ?? "38%",
+      isSample: dashboard?.aiInsights?.marketGrowth == null,
       desc: "Quarterly increase in AI-based investments",
       icon: <BrainCircuit size={24} />,
     },
     {
       title: "BTC Halving Impact",
       value: dashboard?.aiInsights?.btcImpact ?? "+12%",
+      isSample: dashboard?.aiInsights?.btcImpact == null,
       desc: "Growth in BTC value since last halving",
       icon: <Bitcoin size={24} />,
     },
     {
       title: "AI Signal Accuracy",
       value: dashboard?.aiInsights?.signalAccuracy ?? "91.5%",
+      isSample: dashboard?.aiInsights?.signalAccuracy == null,
       desc: "Success rate of AI trading bots",
       icon: <Code2 size={24} />,
     },
@@ -340,18 +343,20 @@ const StatsOverview = () => {
   }
 
   return (
-    <div className="space-y-10">
+    <div className="roi-overview">
+      <div className="roi-page-heading">
+        <h2 className="roi-page-title">Dashboard Overview</h2>
+      </div>
       {/* Stats Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div className="roi-admin-metrics">
         {(loading ? Array(6).fill({}) : stats).map((stat, i) => (
           <motion.div
             key={i}
             // initial={{ opacity: 0, y: 30 }}
             // animate={{ opacity: 1, y: 0 }}
             // transition={{ delay: i * 0.1 }}
-            className={`p-5 rounded-2xl shadow text-white bg-gradient-to-br ${
-              stat.from || "from-gray-300"
-            } ${stat.to || "to-gray-500"}`}
+            className="roi-kpi"
+            data-tone={stat.from}
           >
             {loading ? (
               <>
@@ -361,10 +366,10 @@ const StatsOverview = () => {
             ) : (
               <>
                 <div className="flex justify-between items-center">
-                  <span className="text-sm opacity-90">{stat.label}</span>
-                  {stat.icon}
+                  <span className="roi-kpi-label">{stat.label}</span>
+                  <span className="roi-kpi-icon">{stat.icon}</span>
                 </div>
-                <div className="text-3xl font-bold mt-2">{stat.value}</div>
+                <div className="roi-kpi-value">{stat.value}</div>
               </>
             )}
           </motion.div>
@@ -372,28 +377,29 @@ const StatsOverview = () => {
       </div>
 
       {/* Chart + Coins */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div className="roi-admin-chart-grid">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          className={`lg:col-span-2 p-6 md:pl-5 rounded-xl shadow ${
-            darkMode ? "bg-slate-900" : "bg-white"
-          }`}
+          className="roi-panel roi-chart-panel"
         >
-          <h2 className="text-lg font-semibold mb-4">Total Growth (Weekly)</h2>
+          <h2 className="roi-panel-title">Total Growth (Weekly)</h2>
           {loading ? (
             <Skeleton className="h-[300px] w-full" />
           ) : (
             <ResponsiveContainer width="100%" height={300}>
               <ReBarChart data={chartData}>
-                <CartesianGrid strokeDasharray="3 3" />
-                <XAxis dataKey="name" />
-                <YAxis />
-                <Tooltip />
-                <Legend />
-                <Bar dataKey="profit" stackId="a" fill="#6366f1" />
-                <Bar dataKey="growth" stackId="a" fill="#9333ea" />
+                <CartesianGrid vertical={false} stroke={darkMode ? "#293c4a" : "#e0e7ed"} strokeDasharray="4 4" />
+                <XAxis dataKey="name" tickLine={false} axisLine={false} tick={{ fill: darkMode ? "#a5b9c8" : "#536572", fontSize: 12 }} />
+                <YAxis tickLine={false} axisLine={false} tick={{ fill: darkMode ? "#a5b9c8" : "#536572", fontSize: 12 }} />
+                <Tooltip
+                  cursor={{ fill: darkMode ? "#203341" : "#eaf2f4" }}
+                  contentStyle={{ background: darkMode ? "#172a36" : "#ffffff", color: darkMode ? "#e6f0f5" : "#132633", border: `1px solid ${darkMode ? "#344957" : "#d8e3e9"}`, borderRadius: 10 }}
+                />
+                <Legend iconType="circle" wrapperStyle={{ fontSize: 12 }} />
+                <Bar dataKey="profit" stackId="a" fill={darkMode ? "#31bba6" : "#128b80"} maxBarSize={38} />
+                <Bar dataKey="growth" stackId="a" fill={darkMode ? "#668ad3" : "#5e83c7"} maxBarSize={38} radius={[5, 5, 0, 0]} />
               </ReBarChart>
             </ResponsiveContainer>
           )}
@@ -404,26 +410,30 @@ const StatsOverview = () => {
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.6 }}
-          className="p-6 rounded-xl shadow bg-gradient-to-br from-yellow-400 to-yellow-600 text-black"
+          className="roi-panel roi-admin-coins"
         >
-          <h2 className="text-lg font-bold mb-4 flex items-center gap-2">
-            <Bitcoin /> Trending Coins
-          </h2>
+          <div className="roi-panel-heading roi-market-heading">
+            <h2 className="roi-panel-title flex items-center gap-2">
+              <Bitcoin size={19} /> Trending Coins
+            </h2>
+            <span className="roi-muted text-xs">Price / 24h</span>
+          </div>
           {loadingCoins ? (
             <Skeleton className="h-40 w-full" />
           ) : (
-            <ul className="space-y-3">
+            <ul className="roi-admin-coin-list">
+              {coins.length === 0 && <li className="roi-empty">No market data available</li>}
               {coins.map((c, i) => (
-                <li key={i} className="flex justify-between items-center">
-                  <span>{c.name}</span>
+                <li key={i} className="roi-admin-coin-row">
+                  <span className="min-w-0 break-words">{c.name}</span>
                   <span
-                    className={`flex items-center gap-1 font-semibold ${
-                      c.profit ? "text-green-700" : "text-red-700"
-                    }`}
+                    className="roi-admin-coin-value"
                   >
                     {c.amount}
-                    {c.profit ? <ArrowUp size={14} /> : <ArrowDown size={14} />}
-                    <span className="text-xs opacity-70">({c.change}%)</span>
+                    <span className={`roi-market-delta ${c.profit ? "roi-positive" : "roi-negative"}`}>
+                      {c.profit ? <ArrowUp size={14} /> : <ArrowDown size={14} />}
+                      <span>{c.change}%</span>
+                    </span>
                   </span>
                 </li>
               ))}
@@ -436,53 +446,52 @@ const StatsOverview = () => {
       <motion.div
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
-        className={`p-6 rounded-xl shadow ${
-          darkMode ? "bg-slate-900" : "bg-white"
-        }`}
+        className="roi-panel"
       >
-        <h2 className="text-xl font-bold mb-4">Quick Admin Actions</h2>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <h2 className="roi-panel-title">Quick Admin Actions</h2>
+        <div className="roi-admin-actions">
           {actions.map((a, i) => (
             <NavLink
               key={i}
               to={a.link}
-              className="p-4 rounded-xl bg-gradient-to-br from-indigo-500 to-indigo-700 text-white hover:scale-105 transition-transform shadow-lg"
+              className="roi-action-card"
             >
               <div className="flex items-center gap-3 mb-2">
-                {a.icon}
+                <span className="roi-action-icon">{a.icon}</span>
                 <h3 className="font-semibold">{a.title}</h3>
               </div>
-              <p className="text-sm opacity-80">{a.desc}</p>
+              <p className="roi-muted text-sm">{a.desc}</p>
             </NavLink>
           ))}
         </div>
       </motion.div>
 
       {/* Bottom 3 Columns */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div className="roi-admin-details">
         {/* AI Insights */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
-          className={`p-6 rounded-xl shadow flex flex-col justify-arround ${
-            darkMode ? "bg-slate-900" : "bg-white"
-          }`}
+          className="roi-panel roi-detail-panel"
         >
-          <h2 className="text-lg font-semibold mb-4">AI & Crypto Insights</h2>
+          <h2 className="roi-panel-title">AI & Crypto Insights</h2>
           <ul className="space-y-3">
             {(loading ? Array(3).fill({}) : aiCryptoInsights).map((item, i) =>
               loading ? (
                 <Skeleton key={i} className="h-10 w-full" />
               ) : (
-                <li key={i} className="flex justify-between items-center">
-                  <div className="flex items-center gap-2 text-sm">
+                <li key={i} className="roi-detail-row">
+                  <div className="flex items-center gap-2 text-sm min-w-0">
                     {item.icon}
                     <div>
                       <p className="font-semibold">{item.title}</p>
-                      <p className="text-xs opacity-70">{item.desc}</p>
+                      <p className="roi-muted text-xs">{item.desc}</p>
                     </div>
                   </div>
-                  <span className="font-semibold">{item.value}</span>
+                  <span className="roi-detail-value">
+                    {item.value}
+                    {item.isSample && <small className="roi-sample">Sample</small>}
+                  </span>
                 </li>
               )
             )}
@@ -491,11 +500,9 @@ const StatsOverview = () => {
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            className={`p-6 rounded-xl shadow ${
-              darkMode ? "bg-slate-900" : "bg-white"
-            }`}
+            className="roi-detail-nested"
           >
-            <h2 className="text-lg font-semibold mb-4">New Registration</h2>
+            <h2 className="roi-panel-title">New Registration</h2>
             <ul className="space-y-4 text-sm">
               {(loading
                 ? Array(4).fill({})
@@ -508,10 +515,10 @@ const StatsOverview = () => {
                 ) : (
                   <li
                     key={i}
-                    className="border-b pb-2 border-gray-200 dark:border-gray-700"
+                    className="roi-activity-row"
                   >
                     <p className="font-medium">{a.action}</p>
-                    <p className="text-xs text-gray-500">
+                    <p className="roi-muted text-xs">
                       {toUKTime(a.time)}
                     </p>
                   </li>
@@ -525,19 +532,17 @@ const StatsOverview = () => {
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
-          className={`p-6 rounded-xl shadow ${
-            darkMode ? "bg-slate-900" : "bg-white"
-          }`}
+          className="roi-panel roi-detail-panel"
         >
-          <h2 className="text-lg font-semibold mb-4">Top Clients</h2>
+          <h2 className="roi-panel-title">Top Clients {!loading && !dashboard?.topClients?.length && <small className="roi-sample">Sample</small>}</h2>
           <ul className="space-y-3">
             {(loading ? Array(6).fill({}) : topClients).map((c, i) =>
               loading ? (
                 <Skeleton key={i} className="h-12 w-full" />
               ) : (
-                <li key={i} className="flex justify-between">
-                  <div className="flex items-center gap-2">
-                    <UserCheck className="text-indigo-500" size={18} />
+                <li key={i} className="roi-detail-row">
+                  <div className="flex items-center gap-2 min-w-0">
+                    <UserCheck className="roi-accent" size={18} />
                     <span>{c.name}</span>
                   </div>
                   <div className="text-sm text-right">
@@ -554,11 +559,9 @@ const StatsOverview = () => {
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
-          className={`p-6 rounded-xl shadow ${
-            darkMode ? "bg-slate-900" : "bg-white"
-          }`}
+          className="roi-panel roi-detail-panel"
         >
-          <h2 className="text-lg font-semibold mb-4">Recent Activities</h2>
+          <h2 className="roi-panel-title">Recent Activities {!loading && !dashboard?.activities?.length && <small className="roi-sample">Sample</small>}</h2>
           <ul className="space-y-4 text-sm">
             {(loading ? Array(11).fill({}) : activities).map((a, i) =>
               loading ? (
@@ -566,10 +569,10 @@ const StatsOverview = () => {
               ) : (
                 <li
                   key={i}
-                  className="border-b pb-2 border-gray-200 dark:border-gray-700"
+                  className="roi-activity-row"
                 >
                   <p className="font-medium">{a.action}</p>
-                  <p className="text-xs text-gray-500">
+                  <p className="roi-muted text-xs">
                     {/* {a.time} */}
                      {toUKTime(a.time)}
                     </p>
