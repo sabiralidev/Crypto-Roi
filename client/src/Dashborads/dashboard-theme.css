@@ -312,7 +312,16 @@
 .roi-dashboard .roi-chart-panel { min-width: 0; }
 .roi-dashboard .recharts-default-legend { color: var(--roi-muted); }
 .roi-dashboard .recharts-legend-item-text { color: var(--roi-text) !important; }
-.roi-dashboard .roi-admin-coin-list { max-height: 310px; overflow-y: auto; padding-right: 5px; }
+.roi-dashboard .roi-admin-coin-list {
+  max-height: 310px;
+  overflow-y: auto;
+  padding-right: 5px;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.roi-dashboard .roi-admin-coin-list::-webkit-scrollbar {
+  display: none;
+}
 .roi-dashboard .roi-admin-coin-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--roi-line); font-size: 13px; }
 .roi-dashboard .roi-admin-coin-row:last-child { border-bottom: 0; }
 .roi-dashboard .roi-admin-coin-value { font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; flex-shrink: 0; }
