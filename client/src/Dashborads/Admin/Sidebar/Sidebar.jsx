@@ -329,6 +329,9 @@ import { BiMessageRounded } from "react-icons/bi";
 import { PiHandWithdrawFill } from "react-icons/pi";
 import { MdSupportAgent, MdAdminPanelSettings  } from "react-icons/md";
 
+const darkModeLogo = "/Dark.png";
+const lightModeLogo = "/Light.png";
+
 // Multiple super admins allowed
 const SUPER_ADMIN_EMAILS = (import.meta.env.VITE_SUPER_ADMIN_EMAILS ||
   import.meta.env.VITE_SUPER_ADMIN_EMAIL ||
@@ -424,9 +427,12 @@ const Sidebar = ({
         ${darkMode ? "bg-[#0f172a] text-white border-gray-700" : "bg-white text-gray-900 border-gray-200"}
         flex flex-col transition-all duration-300`}
     >
-      <div className="roi-brand">
-        <div className="roi-brand-mark" aria-hidden="true"><span></span><span></span><span></span></div>
-        {!isCollapsed && <div className="roi-brand-name">AI WORLD TECH</div>}
+      <div className={`roi-brand ${isCollapsed ? "roi-brand-collapsed" : ""}`}>
+        <img
+          src={darkMode ? darkModeLogo : lightModeLogo}
+          alt="AI World Tech logo"
+          className="roi-brand-logo"
+        />
       </div>
       <div className="flex-1 overflow-y-auto scrollbar-thin scrollbar-track-transparent scrollbar-thumb-gray-400/20 scroll-set">
         <div className="roi-nav flex flex-col">
