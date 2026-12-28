@@ -197,7 +197,8 @@ const ProfitWalletCard = () => {
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5 }}
-      className="rounded-2xl p-6 text-white shadow-xl bg-gradient-to-br from-sky-600 to-indigo-700"
+      data-tone="primary"
+      className="roi-wallet-detail rounded-2xl p-6 text-white shadow-xl bg-gradient-to-br from-sky-600 to-indigo-700"
     >
       <div className="flex justify-between items-center mb-2">
         <div>

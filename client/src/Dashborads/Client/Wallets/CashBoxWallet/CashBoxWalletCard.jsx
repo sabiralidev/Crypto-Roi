@@ -62,7 +62,8 @@ const CashBoxWalletCard = () => {
       initial={{ opacity: 0, y: 30 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, type: "spring" }}
-      className="rounded-2xl p-6 text-white shadow-2xl bg-gradient-to-br from-green-600 to-emerald-700  flex flex-col justify-between relative overflow-hidden"
+      data-tone="secondary"
+      className="roi-wallet-detail rounded-2xl p-6 text-white shadow-2xl bg-gradient-to-br from-green-600 to-emerald-700  flex flex-col justify-between relative overflow-hidden"
     >
       {/* ICON BACKGROUND (FAINT) */}
       <div className="absolute right-4 top-4 opacity-20">

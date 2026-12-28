@@ -39,7 +39,8 @@ const AffiliateWallet = () => {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, type: "spring" }}
-      className="rounded-2xl p-6 text-white shadow-2xl bg-gradient-to-br from-indigo-600 to-purple-700 max-w-md mx-auto  relative overflow-hidden"
+      data-tone="secondary"
+      className="roi-wallet-detail rounded-2xl p-6 text-white shadow-2xl bg-gradient-to-br from-indigo-600 to-purple-700 max-w-md mx-auto  relative overflow-hidden"
     >
       {/* Faint Wallet Icon background */}
       <div className="absolute right-4 top-4 opacity-20">

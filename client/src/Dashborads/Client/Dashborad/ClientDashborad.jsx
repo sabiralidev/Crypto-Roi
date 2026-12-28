@@ -472,7 +472,6 @@
 import { useEffect, useState, useRef } from "react";
 import { motion } from "framer-motion";
 import { useAuth } from "../../../context/auth/AuthUser";
-import { useTheme } from "../../../context/ThemeProvider";
 import WalletCard from "./WalletCard";
 import axios from "axios";
 import { NavLink } from "react-router-dom";
@@ -501,7 +500,6 @@ import { toast } from "sonner";
 
 const ClientDashboard = () => {
   const { user, fetchUserInfo, authorizationToken } = useAuth();
-  const { darkMode } = useTheme();
   const [refreshing, setRefreshing] = useState(false);
   const [trendingCoins, setTrendingCoins] = useState([]);
   const [notifications, setNotifications] = useState([]);
@@ -513,19 +511,19 @@ const ClientDashboard = () => {
     normal: {
       label: "normal",
       icon: Info,
-      card: "bg-blue-500/90 text-white border border-blue-400",
+      card: "roi-note-normal",
       modal: "bg-gradient-to-br from-blue-600 to-blue-800 text-white",
     },
     important: {
       label: "important",
       icon: AlertTriangle,
-      card: "bg-green-800/30 text-amber-100 border border-green-900/20",
+      card: "roi-note-important",
       modal: "bg-gradient-to-br from-green-600 to-green-800 text-white",
     },
     critical: {
       label: "critical",
       icon: AlertCircle,
-      card: "bg-red-500/90 text-red-200 border border-red-400",
+      card: "roi-note-critical",
       modal: "bg-gradient-to-br from-red-700 to-red-900 text-white",
     },
   };
@@ -627,32 +625,29 @@ const ClientDashboard = () => {
 
   return (
     <motion.div
-      className={`p-6 transition-all duration-300 ${
-        darkMode ? "text-white" : "text-gray-900"
-      }`}
+      className="roi-overview"
       initial="hidden"
       animate="show"
     >
       {/* Header */}
-      <div className="flex justify-between items-center mb-4">
-        <h2 className="text-2xl font-bold flex items-center gap-2">
+      <div className="roi-page-heading">
+        <h2 className="roi-page-title">
           Wallet Overview
         </h2>
         <button
           onClick={handleRefreshWallets}
           disabled={refreshing}
           title="Refresh Wallets"
-          className="text-white bg-gradient-to-r from-gray-800 to-black hover:from-gray-700 hover:to-gray-900 transition px-4 py-2 rounded-lg flex items-center gap-2 text-sm"
+          className="roi-button flex items-center gap-2"
         >
           <RefreshCw className={`w-4 h-4 ${refreshing && "animate-spin"}`} />
           {refreshing ? "Refreshing..." : "Refresh"}
         </button>
       </div>
 
-      {/* Wallet + Notifications Layout */}
-      <div className="flex flex-col lg:flex-row gap-6 mb-6">
-        {/* Left Column: Wallets */}
-        <div className="flex-1 lg:w-[75%] space-y-6">
+      {/* Wallets and notifications */}
+      <div className="roi-wallet-layout">
+        <div className="roi-wallet-grid">
           <WalletCard
             title="Main Wallet"
             value={user?.wallets?.main}
@@ -663,46 +658,53 @@ const ClientDashboard = () => {
             onRefresh={handleRefreshWallets}
             loading={refreshing}
           />
-
-          {/* CashBox + Split Wallet side by side */}
-          <div className="flex flex-col md:flex-row gap-6 w-full">
-            <div className="w-full md:w-[65%]">
-              <WalletCard
-                title="CashBox Wallet"
-                value={user?.wallets?.cashbox}
-                icon={PiggyBank}
-                bgFrom="green-600"
-                bgTo="emerald-700"
-                subtitle="Investment Support Wallet"
-              />
-            </div>
-            <div className="w-full md:w-[35%]">
-              <WalletCard
-                title="Split Wallet"
-                value={user?.wallets?.split}
-                icon={Split}
-                bgFrom="yellow-500"
-                bgTo="orange-600"
-                subtitle="Referral Earnings"
-              />
-            </div>
-          </div>
+          <WalletCard
+            title="CashBox Wallet"
+            value={user?.wallets?.cashbox}
+            icon={PiggyBank}
+            bgFrom="green-600"
+            bgTo="emerald-700"
+            subtitle="Investment Support Wallet"
+          />
+          <WalletCard
+            title="Split Wallet"
+            value={user?.wallets?.split}
+            icon={Split}
+            bgFrom="yellow-500"
+            bgTo="orange-600"
+            subtitle="Referral Earnings"
+          />
+          <WalletCard
+            title="Investment Wallet"
+            value={user?.wallets?.investment}
+            icon={Coins}
+            bgFrom="sky-600"
+            bgTo="indigo-700"
+            subtitle="Total Invested Amount"
+          />
+          <WalletCard
+            title="Profit Wallet"
+            value={user?.wallets?.profit}
+            icon={TrendingUp}
+            bgFrom="sky-500"
+            bgTo="cyan-500"
+            subtitle="Total ROI from All Slots"
+          />
         </div>
-
         {/* Right Column: Notifications */}
         <motion.div
           initial={{ opacity: 0, x: 40 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.4 }}
-          className="lg:w-[25%] h-[375px] rounded-2xl shadow-xl bg-gradient-to-br from-green-500 via-green-600 to-emerald-700 text-white p-5 flex flex-col"
+          className="roi-panel roi-notifications flex flex-col"
         >
-          <h3 className="text-lg font-bold mb-4 flex items-center gap-2">
+          <h3 className="roi-panel-title flex items-center gap-2">
             <Bell size={18} /> Admin Notifications
           </h3>
 
-          <div className="flex-1 space-y-3 overflow-y-auto pr-2">
+          <div className="roi-notification-list flex-1 overflow-y-auto">
             {notifications.length === 0 ? (
-              <p className="text-sm opacity-80">No notifications</p>
+              <p className="roi-empty">No notifications</p>
             ) : (
               notifications.map((note, i) => {
                 const priority =
@@ -715,14 +717,14 @@ const ClientDashboard = () => {
                     initial={{ opacity: 0, x: 20 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: i * 0.05 }}
-                    whileHover={{ scale: 1.02 }}
-                    className={`p-3 rounded-lg cursor-pointer flex items-start gap-3 border ${priority.card}`}
+                    whileHover={{ y: -1 }}
+                    className={`roi-note cursor-pointer flex items-start gap-3 ${priority.card}`}
                     onClick={() => setSelectedNotification(note)}
                   >
                     <Icon size={18} className="mt-0.5 shrink-0" />
-                    <div className="flex-1">
+                    <div className="flex-1 min-w-0">
                       <p className="text-sm font-semibold">{note.title}</p>
-                      <p className="text-xs opacity-75">
+                      <p className="roi-note-message">
                         {note.message}
                       </p>
                     </div>
@@ -734,56 +736,28 @@ const ClientDashboard = () => {
         </motion.div>
       </div>
 
-      {/* Investment + Profit Wallet */}
-      <div className="flex flex-col md:flex-row gap-6 mb-6">
-        <div className="md:w-[53%] w-full">
-          <WalletCard
-            title="Investment Wallet"
-            value={user?.wallets?.investment}
-            icon={Coins}
-            bgFrom="sky-600"
-            bgTo="indigo-700"
-            subtitle="Total Invested Amount"
-          />
-        </div>
-        <div className="md:w-[47%] w-full">
-          <WalletCard
-            title="Profit Wallet"
-            value={user?.wallets?.profit}
-            icon={TrendingUp}
-            bgFrom="sky-500"
-            bgTo="cyan-500"
-            subtitle="Total ROI from All Slots"
-          />
-        </div>
-      </div>
-
       {/* Referral Link */}
       {user?.wallets?.investment > 0 && (
         <motion.div
-          className={`mt-10 rounded-xl p-6 shadow-lg border-0 ${
-            darkMode ? "bg-gray-900/80" : "bg-gray-100"
-          }`}
+          className="roi-panel roi-referral-panel"
         >
-          <div className="flex justify-between items-center mb-3">
+          <div className="roi-panel-heading">
             <div className="flex items-center gap-2">
               <Share2 size={22} />
-              <h4 className="text-lg font-semibold">Referral Link</h4>
+              <h4 className="roi-panel-title">Referral Link</h4>
             </div>
             <button
               onClick={() => {
                 navigator.clipboard.writeText(referralLink);
                 toast.success("Referral link copied to clipboard!");
               }}
-              className="bg-green-600 hover:bg-green-700 transition text-white px-3 py-2 rounded-md text-sm flex items-center gap-2"
+              className="roi-button flex items-center gap-2"
             >
               <FaCopy /> Copy
             </button>
           </div>
           <div
-            className={`p-3 mt-2 rounded-md text-sm font-mono break-all ${
-              darkMode ? "bg-white/10 text-white" : "bg-white text-black"
-            }`}
+            className="roi-copy-field"
           >
             {referralLink}
           </div>
@@ -791,27 +765,27 @@ const ClientDashboard = () => {
       )}
 
       {/* Stats + Trending */}
-      <div className="mt-8 grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div className="roi-client-bottom">
         {/* Stats Data */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
           viewport={{ once: true, amount: 0.2 }}
-          className="rounded-2xl p-6 shadow-xl bg-gradient-to-br  text-white"
+          className="roi-panel roi-client-stats"
         >
-          <h3 className="text-lg font-bold mb-4">Your Stats</h3>
-          <div className="grid sm:grid-cols-2 gap-6">
+          <h3 className="roi-panel-title">Your Stats</h3>
+          <div className="roi-stat-list">
             {statsData.slice(0, 3).map((stat, index) => (
               <motion.div
                 key={index}
-                whileHover={{ scale: 1.05 }}
-                className={`rounded-xl p-4 shadow-md text-white bg-gradient-to-br ${stat.bg}`}
+                whileHover={{ y: -1 }}
+                className="roi-stat-row"
               >
-                <div className="flex items-center gap-3 mb-2 text-md font-semibold">
-                  {stat.icon} <span>{stat.title}</span>
+                <div className="flex items-center gap-3 min-w-0">
+                  <span className="roi-stat-icon">{stat.icon}</span> <span>{stat.title}</span>
                 </div>
-                <p className="text-xl font-bold mt-1">{stat.value}</p>
+                <p className="roi-stat-value">{stat.value}</p>
                 {stat.valueLink && (
                   <NavLink
                     to="/user/transactions/history"
@@ -831,46 +805,48 @@ const ClientDashboard = () => {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
           viewport={{ once: true, amount: 0.2 }}
-          className={`rounded-2xl p-5 shadow-xl relative ${
-            darkMode ? "bg-gray-900/80 text-white" : " text-gray-900"
-          }`}
+          className="roi-panel roi-market-panel relative"
         >
-          <h3 className="text-lg font-bold mb-4 flex items-center gap-2">
-            <TrendingUp size={18} /> Trending Crypto
-          </h3>
+          <div className="roi-panel-heading roi-market-heading">
+            <h3 className="roi-panel-title flex items-center gap-2">
+              <TrendingUp size={18} /> Trending Crypto
+            </h3>
+            <span className="roi-muted text-xs">Price / 24h</span>
+          </div>
           <div
             ref={containerRef}
-            className="space-y-3 overflow-y-auto pr-2 scroll-smooth h-[300px]"
+            className="roi-market-list overflow-y-auto scroll-smooth"
             style={{ scrollbarWidth: "none" }}
           >
+            {trendingCoins.length === 0 && <p className="roi-empty">No market data available</p>}
             {trendingCoins.map((coin) => (
               <motion.div
                 key={coin.id}
                 whileHover={{ scale: 1.02 }}
-                className="flex items-center justify-between pb-2 border-b border-gray-200 dark:border-gray-700"
+                className="roi-market-row flex items-center justify-between"
               >
                 <div className="flex items-center gap-3">
                   <img
                     src={coin.image}
                     alt={coin.name}
-                    className="w-8 h-8 rounded-full shadow"
+                    className="roi-coin-icon"
                   />
                   <div className="leading-tight">
                     <p className="text-sm font-medium">{coin.name}</p>
-                    <p className="text-xs text-gray-500 dark:text-gray-400">
+                    <p className="roi-muted text-xs">
                       {coin.symbol.toUpperCase()}
                     </p>
                   </div>
                 </div>
                 <div className="text-right leading-tight">
-                  <p className="text-sm font-semibold">
+                  <p className="roi-money text-sm font-semibold">
                     ${coin.current_price.toLocaleString()}
                   </p>
                   <p
                     className={`text-xs font-semibold ${
                       coin.price_change_percentage_24h >= 0
-                        ? "text-green-500"
-                        : "text-red-500"
+                        ? "roi-positive"
+                        : "roi-negative"
                     }`}
                   >
                     {coin.price_change_percentage_24h?.toFixed(2)}%
@@ -886,7 +862,7 @@ const ClientDashboard = () => {
                 behavior: "smooth",
               });
             }}
-            className="absolute bottom-3 right-3 p-2 rounded-full bg-gray-800 hover:bg-gray-700 text-white transition"
+            className="roi-scroll-button"
             title="Scroll Down"
           >
             <ChevronDown size={18} />
@@ -899,7 +875,7 @@ const ClientDashboard = () => {
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          className="fixed inset-0 bg-black/60 flex items-center justify-center z-50"
+          className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4"
         >
           {(() => {
             const priority =
@@ -912,7 +888,7 @@ const ClientDashboard = () => {
                 initial={{ scale: 0.8, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
                 transition={{ duration: 0.3 }}
-                className={`p-6 rounded-xl shadow-2xl max-w-md w-full ${priority.modal}`}
+                className="roi-panel roi-modal max-w-md w-full"
               >
                 <div className="flex items-center gap-2 mb-3">
                   <Icon size={22} />
@@ -923,7 +899,7 @@ const ClientDashboard = () => {
                 <p className="text-sm mb-6">{selectedNotification.message}</p>
                 <button
                   onClick={() => setSelectedNotification(null)}
-                  className="bg-white/20 hover:bg-white/30 transition px-4 py-2 rounded-md text-sm"
+                  className="roi-button"
                 >
                   Close
                 </button>

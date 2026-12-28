@@ -1,3 +1,4 @@
+import "../../dashboard-theme.css";
 // src/layouts/AdminLayout/AdminLayout.jsx
 import { useState, useEffect, useRef } from "react";
 import Sidebar from "../Sidebar/Sidebar";
@@ -157,21 +158,21 @@ const AdminLayout = () => {
   };
 
   return (
-    <div className={`min-h-screen flex flex-col transition-colors duration-300 ${darkMode ? "bg-[#0f172a] text-white" : "bg-gray-100 text-black"}`}>
+    <div className={`roi-dashboard roi-admin ${darkMode ? "roi-dark" : "roi-light"} min-h-screen flex flex-col transition-colors duration-300 ${darkMode ? "bg-[#0f172a] text-white" : "bg-gray-100 text-black"}`}>
       <header
-        className={`h-16 fixed top-0 right-0 z-40 flex items-center justify-between px-6 shadow-md transition-all duration-300 ${
+        className={`roi-header h-16 fixed top-0 right-0 z-40 flex items-center justify-between px-6 transition-all duration-300 ${
           darkMode ? "bg-[#0b1220] text-white" : "bg-white text-black"
         } ${isMobile ? "ml-0 w-full" : isCollapsed ? "ml-[80px] w-[calc(100%-80px)]" : "ml-[240px] w-[calc(100%-240px)]"}`}
       >
         <div className="flex items-center gap-4">
-          <button onClick={toggleSidebar} className="text-lg hover:text-green-500 transition md:block" aria-label="Toggle Sidebar">
+          <button onClick={toggleSidebar} className="roi-header-control roi-menu-control" aria-label="Toggle Sidebar">
             {isMobile || isCollapsed ? <Menu size={22} /> : <X size={22} />}
           </button>
-          <h1 className="text-lg font-semibold hidden sm:block">Admin Panel</h1>
+          <h1 className="roi-header-title hidden sm:block">{user?.role === "manager" ? "Manager Panel" : "Admin Panel"}</h1>
         </div>
 
-        <div className="flex items-center gap-6 text-sm whitespace-nowrap">
-          <button onClick={() => navigate("/")} className="flex items-center gap-1 text-base font-medium hover:text-green-400 transition">
+        <div className="roi-header-actions flex items-center text-sm whitespace-nowrap">
+          <button onClick={() => navigate("/")} className="roi-header-control flex items-center gap-2">
             <Home size={20} />
             <span className="hidden sm:inline">Home</span>
           </button>
@@ -181,7 +182,7 @@ const AdminLayout = () => {
             <div className="relative" ref={notificationsRef}>
               <button
                 onClick={toggleNotifications}
-                className="relative hover:text-green-400 transition flex items-center gap-1"
+                className="roi-header-control relative flex items-center gap-2"
                 aria-label="Notifications"
               >
                 <Bell size={20} />
@@ -228,7 +229,7 @@ const AdminLayout = () => {
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -10 }}
       transition={{ duration: 0.25 }}
-      className={`fixed right-4 top-16 mt-2 w-80 rounded-xl shadow-2xl border z-50 overflow-hidden
+      className={`fixed right-4 top-16 mt-2 w-80 max-w-[calc(100vw-2rem)] rounded-xl shadow-2xl border z-50 overflow-hidden
         ${darkMode ? "bg-[#121a24] border-gray-700" : "bg-white border-gray-200"}`}
     >
       {/* Header */}
@@ -316,7 +317,7 @@ const AdminLayout = () => {
             <div className="relative" ref={messagesRef}>
               <button
                 onClick={toggleMessages}
-                className="relative hover:text-green-400 transition flex items-center gap-1"
+                className="roi-header-control relative flex items-center gap-2"
                 aria-label="Messages"
               >
                 <MessageCircle size={20} />
@@ -335,7 +336,7 @@ const AdminLayout = () => {
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -10 }}
       transition={{ duration: 0.25 }}
-      className={`fixed right-4 top-16 mt-4 w-80 rounded-xl shadow-2xl border z-50 overflow-hidden
+      className={`fixed right-4 top-16 mt-4 w-80 max-w-[calc(100vw-2rem)] rounded-xl shadow-2xl border z-50 overflow-hidden
         ${darkMode ? "bg-[#121a24] border-gray-700" : "bg-white border-gray-200"}`}
     >
       {/* Header */}
@@ -415,7 +416,7 @@ const AdminLayout = () => {
                 setShowMessages(false);
                 setShowNotifications(false);
               }}
-              className="hover:text-green-400 transition"
+              className="roi-header-control roi-profile-control"
               aria-label="Profile"
             >
               <User size={22} />
@@ -441,8 +442,8 @@ const AdminLayout = () => {
           isMobileOpen={isMobileOpen}
           setIsMobileOpen={setIsMobileOpen}
         />
-        <main className={`flex-1 p-4 transition-all duration-300 ${isMobile ? "ml-0" : isCollapsed ? "ml-[80px]" : "ml-[240px]"}`}>
-          <Outlet />
+        <main className={`roi-main flex-1 min-w-0 transition-all duration-300 ${isMobile ? "ml-0" : isCollapsed ? "ml-[80px]" : "ml-[240px]"}`}>
+          <div className="roi-content"><Outlet /></div>
         </main>
       </div>
     </div>

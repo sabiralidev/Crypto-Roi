@@ -197,7 +197,8 @@ const confirmDelete = async () => {
       initial={{ opacity: 0, y: 25 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6, type: "spring" }}
-      className="rounded-2xl p-6 text-white shadow-xl bg-gradient-to-br from-yellow-500 to-orange-600 overflow-hidden"
+      data-tone="investment"
+      className="roi-wallet-detail rounded-2xl p-6 text-white shadow-xl bg-gradient-to-br from-yellow-500 to-orange-600 overflow-hidden"
     >
       <div className="flex justify-between items-center mb-6">
         <div>

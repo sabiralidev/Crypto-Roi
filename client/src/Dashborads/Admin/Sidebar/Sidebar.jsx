@@ -420,12 +420,16 @@ const Sidebar = ({
         x: isMobileOpen ? 0 : isMobile ? -300 : 0,
       }}
       transition={{ duration: 0.3 }}
-      className={`fixed top-0 left-0 z-50 h-screen shadow-2xl border-r overflow-hidden
+      className={`roi-sidebar fixed top-0 left-0 z-50 h-screen border-r overflow-hidden
         ${darkMode ? "bg-[#0f172a] text-white border-gray-700" : "bg-white text-gray-900 border-gray-200"}
         flex flex-col transition-all duration-300`}
     >
+      <div className="roi-brand">
+        <div className="roi-brand-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+        {!isCollapsed && <div className="roi-brand-name">AI WORLD TECH</div>}
+      </div>
       <div className="flex-1 overflow-y-auto scrollbar-thin scrollbar-track-transparent scrollbar-thumb-gray-400/20 scroll-set">
-        <div className="flex flex-col gap-3 mt-4 px-3">
+        <div className="roi-nav flex flex-col">
           {filteredNavItems.length > 0 ? (
             filteredNavItems.map(({ name, path, icon: Icon, exact }) => (
               <NavLink
@@ -433,20 +437,12 @@ const Sidebar = ({
                 to={path}
                 end={exact}
                 onClick={() => setIsMobileOpen(false)}
+                title={name}
                 className={({ isActive }) =>
-                  `group flex items-center ${isCollapsed ? "justify-center" : "gap-4 px-4"} py-3 rounded-lg text-[16px] font-semibold transition-all duration-200
-                  ${
-                    isActive
-                      ? `${
-                          darkMode
-                            ? "bg-[#1e293b] text-white border-l-4 border-green-400"
-                            : "bg-[#e0f2f1] text-black border-l-4 border-green-500"
-                        } shadow-md`
-                      : `hover:bg-gray-200 dark:hover:bg-[#8c8c8c4e]`
-                  }`
+                  `roi-nav-link group flex items-center ${!isCollapsed ? "gap-3" : "justify-center"} ${isActive ? "roi-nav-active" : ""}`
                 }
               >
-                <Icon size={24} className="shrink-0 text-green-500 group-hover:scale-110 transition-transform" />
+                <Icon size={20} className="roi-nav-icon shrink-0" />
                 {!isCollapsed && <span className="truncate">{name}</span>}
               </NavLink>
             ))
@@ -456,7 +452,8 @@ const Sidebar = ({
 
           <button
             onClick={logout}
-            className="flex items-center gap-3 px-4 py-2 w-full rounded-md text-red-600 hover:bg-red-100 dark:hover:bg-red-900 transition-all text-[15px] font-semibold"
+            title="Logout"
+            className={`roi-nav-link roi-logout flex items-center w-full ${!isCollapsed ? "gap-3" : "justify-center"}`}
           >
             <LogOut size={22} />
             {!isCollapsed && <span>Logout</span>}

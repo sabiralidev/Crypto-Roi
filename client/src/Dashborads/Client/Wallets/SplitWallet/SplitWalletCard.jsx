@@ -12,7 +12,8 @@ const SplitWalletCard = () => {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, type: "spring" }}
-      className="rounded-2xl p-6 text-white shadow-2xl bg-gradient-to-br from-pink-600 to-fuchsia-600 flex flex-col gap-4 justify-between relative overflow-hidden"
+      data-tone="secondary"
+      className="roi-wallet-detail rounded-2xl p-6 text-white shadow-2xl bg-gradient-to-br from-pink-600 to-fuchsia-600 flex flex-col gap-4 justify-between relative overflow-hidden"
     >
       {/* Icon background */}
       <div className="absolute right-4 top-4 opacity-20">
